@@ -49,6 +49,35 @@ echo "[5/5] Exporting modified kubeconfig for host..."
 cp /etc/kubernetes/admin.conf /vagrant/kubeconfig
 sed -i 's/192.168.56.10/127.0.0.1/g' /vagrant/kubeconfig
 sed -i 's/certificate-authority-data:.*/insecure-skip-tls-verify: true/g' /vagrant/kubeconfig
+# ─── 6. Install MetalLB ─────────────────────────────────────────────────
+echo "[6/6] Installing MetalLB for LoadBalancer support..."
+kubectl --kubeconfig=/etc/kubernetes/admin.conf apply -f https://raw.githubusercontent.com/metallb/metallb/v0.14.3/config/manifests/metallb-native.yaml
+
+echo "Waiting for MetalLB pods to be ready..."
+sleep 10
+kubectl --kubeconfig=/etc/kubernetes/admin.conf wait --namespace metallb-system \
+  --for=condition=ready pod --selector=app=metallb --timeout=120s
+
+# The webhook needs a moment to register after pods are ready
+sleep 10
+
+cat <<EOF | kubectl --kubeconfig=/etc/kubernetes/admin.conf apply -f -
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: first-pool
+  namespace: metallb-system
+spec:
+  addresses:
+  - 192.168.56.100-192.168.56.200
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: example
+  namespace: metallb-system
+EOF
+
 echo "=========================================="
 echo " [master.sh] Master setup complete!"
 echo " Join command saved to /vagrant/join-command.sh"

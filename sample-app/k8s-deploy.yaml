@@ -37,10 +37,9 @@ kind: Service
 metadata:
   name: sample-app
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: sample-app
   ports:
   - port: 80
     targetPort: 8080
-    nodePort: 30080

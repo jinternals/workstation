@@ -35,8 +35,8 @@ vagrant up
 # If using VirtualBox instead of VMware:
 vagrant up --provider=virtualbox
 
-# Verify the cluster
-vagrant ssh k8s-master -c "kubectl get nodes"
+# Verify the cluster directly from your Mac (the kubeconfig is automatically exported!)
+kubectl --kubeconfig ~/Installed/k8s/vagrant/config get nodes
 ```
 
 Expected output:
@@ -54,14 +54,17 @@ The registry runs at `registry.local:5000`. All K8s nodes are pre-configured to 
 
 ### Push an image to the local registry
 
+**Option A: Push from Mac Host (Docker Desktop)**
+Add `"host.docker.internal:5001"` to the `insecure-registries` in your Docker Desktop UI, restart it, and push:
 ```bash
-# SSH into any node that has Docker (e.g., the registry node)
+docker tag myapp:latest host.docker.internal:5001/myapp:latest
+docker push host.docker.internal:5001/myapp:latest
+```
+
+**Option B: Push from inside the Registry VM**
+```bash
 vagrant ssh k8s-registry
-
-# Build or tag your image
 docker tag myapp:latest registry.local:5000/myapp:latest
-
-# Push to the local registry
 docker push registry.local:5000/myapp:latest
 ```
 
@@ -149,9 +152,4 @@ vagrant ssh k8s-master -c "curl http://registry.local:5000/v2/_catalog"
 vagrant destroy -f
 rm -f join-command.sh
 vagrant up
-```
-**Setup Local K8s Access:**
-
-```bash
-vagrant ssh k8s-master -c "sudo cat /etc/kubernetes/admin.conf" > ~/Installed/k8s/vagrant/config && chmod 600 ~/Installed/k8s/vagrant/config
 ```

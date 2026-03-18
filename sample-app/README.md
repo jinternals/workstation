@@ -42,19 +42,23 @@ docker push host.docker.internal:5001/sample-app:latest
 
 ### 2. Deploy to Kubernetes
 
-```bash
-vagrant ssh k8s-master
+Since the cluster setup automatically exports your kubeconfig to the host, you can deploy straight from your Mac:
 
-kubectl apply -f /vagrant/../sample-app/k8s-deploy.yaml
-kubectl get pods -w
+```bash
+kubectl --kubeconfig ~/Installed/k8s/vagrant/config apply -f k8s-deploy.yaml
+kubectl --kubeconfig ~/Installed/k8s/vagrant/config get pods -w
 ```
 
 ### 3. Test
 
+The application is exposed via a LoadBalancer. You can grab its external IP and hit it directly from your Mac:
+
 ```bash
-# From the master node
-curl http://k8s-worker-1:30080
-curl http://k8s-worker-2:30080
+# Get the EXTERNAL-IP assigned by MetalLB (e.g., 192.168.56.100)
+kubectl --kubeconfig ~/Installed/k8s/vagrant/config get svc sample-app
+
+# Test the endpoint
+curl http://<EXTERNAL-IP>
 ```
 
 Expected:

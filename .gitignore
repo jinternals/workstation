@@ -100,4 +100,4 @@ fabric.properties
 *.box
 
 # End of https://www.toptal.com/developers/gitignore/api/intellij+all,vagrant
-./k8s-cluster/scripts/join-command.sh
+./k8s-cluster/join-command.sh

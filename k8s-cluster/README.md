@@ -4,13 +4,13 @@ A fully automated Kubernetes cluster setup using Vagrant. Creates **1 registry n
 
 ## Architecture
 
-| Node | Hostname | IP | RAM | CPUs | Role |
-|------|----------|-----|-----|------|------|
-| Registry | k8s-registry | 192.168.56.20 | 3 GB | 2 | Local Docker Registry |
-| Master | k8s-master | 192.168.56.10 | 3 GB | 2 | K8s Control Plane |
-| Worker 1 | k8s-worker-1 | 192.168.56.11 | 3 GB | 2 | K8s Worker |
-| Worker 2 | k8s-worker-2 | 192.168.56.12 | 3 GB | 2 | K8s Worker |
-| Worker 3 | k8s-worker-3 | 192.168.56.13 | 3 GB | 2 | K8s Worker |
+| Node | Hostname | IP | RAM  | CPUs | Role |
+|------|----------|-----|------|------|------|
+| Registry | k8s-registry | 192.168.56.20 | 2 GB | 2 | Local Docker Registry |
+| Master | k8s-master | 192.168.56.10 | 2 GB | 2 | K8s Control Plane |
+| Worker 1 | k8s-worker-1 | 192.168.56.11 | 2 GB | 2 | K8s Worker |
+| Worker 2 | k8s-worker-2 | 192.168.56.12 | 2 GB | 2 | K8s Worker |
+| Worker 3 | k8s-worker-3 | 192.168.56.13 | 2 GB | 2 | K8s Worker |
 
 **Stack:** Ubuntu 22.04 • Kubernetes v1.29 • containerd • Calico CNI • Docker Registry v2
 
